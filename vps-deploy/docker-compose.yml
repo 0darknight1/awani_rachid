@@ -1,0 +1,58 @@
+name: sdbo-store-v2-vps
+
+services:
+  wordpress:
+    image: wordpress:php8.3-apache
+    restart: unless-stopped
+    ports:
+      - "0.0.0.0:8082:80"
+    environment:
+      WORDPRESS_DB_HOST: sdbo-woocommerce-vps-woo-db-1:3306
+      WORDPRESS_DB_NAME: sdbo_store_v2
+      WORDPRESS_DB_USER: sdbo_store_v2
+      WORDPRESS_DB_PASSWORD: ${WOO_DB_PASSWORD}
+      WORDPRESS_CONFIG_EXTRA: |
+        define('FS_METHOD', 'direct');
+        define('WP_MEMORY_LIMIT', '192M');
+    volumes:
+      - store_v2_wp_data:/var/www/html
+      - ./php-uploads.ini:/usr/local/etc/php/conf.d/uploads.ini:ro
+      - ./apache-mpm.conf:/etc/apache2/mods-enabled/mpm_prefork.conf:ro
+      - ./wp-content/themes/sdbo-store-v2:/var/www/html/wp-content/themes/sdbo-store-v2
+      - ./wp-content/plugins/sdbo-market-core:/var/www/html/wp-content/plugins/sdbo-market-core
+    networks:
+      - sdbo_shared_db
+
+  wp-setup:
+    image: wordpress:cli-php8.3
+    user: "33:33"
+    restart: "no"
+    depends_on:
+      wordpress:
+        condition: service_started
+    environment:
+      WORDPRESS_DB_HOST: sdbo-woocommerce-vps-woo-db-1:3306
+      WORDPRESS_DB_NAME: sdbo_store_v2
+      WORDPRESS_DB_USER: sdbo_store_v2
+      WORDPRESS_DB_PASSWORD: ${WOO_DB_PASSWORD}
+      WP_URL: https://sdbo-store-v2.64.227.8.37.sslip.io
+      WP_TITLE: SDBO Market
+      WP_ADMIN_USER: ${WP_ADMIN_USER}
+      WP_ADMIN_EMAIL: ${WP_ADMIN_EMAIL}
+      WP_ADMIN_PASSWORD: ${WP_ADMIN_PASSWORD}
+    volumes:
+      - store_v2_wp_data:/var/www/html
+      - ./wp-content/themes/sdbo-store-v2:/var/www/html/wp-content/themes/sdbo-store-v2
+      - ./wp-content/plugins/sdbo-market-core:/var/www/html/wp-content/plugins/sdbo-market-core
+      - ./wp-setup/setup.sh:/setup.sh:ro
+    entrypoint: ["/bin/sh", "-c", "tr -d '\\r' < /setup.sh > /tmp/setup.sh && sh /tmp/setup.sh"]
+    networks:
+      - sdbo_shared_db
+
+networks:
+  sdbo_shared_db:
+    external: true
+    name: sdbo-woocommerce-vps_sdbo_woo_net
+
+volumes:
+  store_v2_wp_data:

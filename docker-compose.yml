@@ -1,0 +1,85 @@
+name: sdbo-store-v2-local
+
+services:
+  db:
+    image: mariadb:10.11
+    restart: unless-stopped
+    command:
+      - --innodb-buffer-pool-size=64M
+      - --performance-schema=OFF
+      - --max-connections=40
+    environment:
+      MARIADB_DATABASE: sdbo_store_v2
+      MARIADB_USER: sdbo_store_v2
+      MARIADB_PASSWORD: ${WOO_DB_PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${WOO_DB_ROOT_PASSWORD}
+    volumes:
+      - store_v2_db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "healthcheck.sh --connect --innodb_initialized || mariadb-admin ping -h 127.0.0.1 -u sdbo_store_v2 -p$$MARIADB_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+    networks:
+      - store_v2_net
+
+  wordpress:
+    image: wordpress:php8.3-apache
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8094:80"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: sdbo_store_v2
+      WORDPRESS_DB_USER: sdbo_store_v2
+      WORDPRESS_DB_PASSWORD: ${WOO_DB_PASSWORD}
+      WORDPRESS_CONFIG_EXTRA: |
+        define('FS_METHOD', 'direct');
+        define('WP_MEMORY_LIMIT', '192M');
+    volumes:
+      - store_v2_wp_data:/var/www/html
+      - ./php-uploads.ini:/usr/local/etc/php/conf.d/uploads.ini:ro
+      - ./apache-mpm.conf:/etc/apache2/mods-enabled/mpm_prefork.conf:ro
+      - ./wp-content/themes/sdbo-store-v2:/var/www/html/wp-content/themes/sdbo-store-v2
+      - ./wp-content/plugins/sdbo-market-core:/var/www/html/wp-content/plugins/sdbo-market-core
+    networks:
+      - store_v2_net
+
+  wp-setup:
+    image: wordpress:cli-php8.3
+    user: "33:33"
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+      wordpress:
+        condition: service_started
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: sdbo_store_v2
+      WORDPRESS_DB_USER: sdbo_store_v2
+      WORDPRESS_DB_PASSWORD: ${WOO_DB_PASSWORD}
+      WP_URL: http://localhost:8094
+      WP_TITLE: SDBO Market
+      WP_ADMIN_USER: ${WP_ADMIN_USER:-admin}
+      WP_ADMIN_EMAIL: ${WP_ADMIN_EMAIL:-admin@sdbomarket.local}
+      WP_ADMIN_PASSWORD: ${WP_ADMIN_PASSWORD}
+    volumes:
+      - store_v2_wp_data:/var/www/html
+      - ./wp-content/themes/sdbo-store-v2:/var/www/html/wp-content/themes/sdbo-store-v2
+      - ./wp-content/plugins/sdbo-market-core:/var/www/html/wp-content/plugins/sdbo-market-core
+      - ./wp-setup/setup.sh:/setup.sh:ro
+    entrypoint: ["/bin/sh", "-c", "tr -d '\\r' < /setup.sh > /tmp/setup.sh && sh /tmp/setup.sh"]
+    networks:
+      - store_v2_net
+
+networks:
+  store_v2_net:
+    driver: bridge
+
+volumes:
+  store_v2_db_data:
+  store_v2_wp_data:

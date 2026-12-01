@@ -1,0 +1,624 @@
+/* ============================================================================
+   SDBO Market — Daiko.ma Inspired Design System (Coral #c9434e + Teal #108474 + Pure White)
+   ============================================================================ */
+:root {
+  --daiko-coral: #c9434e;
+  --daiko-coral-dark: #a62f39;
+  --daiko-coral-soft: #fdf2f3;
+  --daiko-teal: #108474;
+  --daiko-teal-dark: #0a6357;
+  --daiko-ink: #161618;
+  --daiko-muted: #666666;
+  --daiko-line: #ececee;
+  --daiko-surface: #f7f7f8;
+}
+
+body.daiko-edition.shop-page {
+  background: #ffffff !important;
+  color: var(--daiko-ink) !important;
+}
+
+/* 1. Coral Top Announcement Bar */
+.daiko-topbar.sdbo-promo {
+  background: var(--daiko-coral) !important;
+  color: #fff !important;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* 2. Crisp White Daiko Header & Category Nav */
+.daiko-header.site-header {
+  background: #ffffff !important;
+  border-bottom: 1px solid var(--daiko-line) !important;
+}
+.daiko-brand img.store-logo {
+  width: auto !important;
+  max-width: 150px !important;
+  height: 54px !important;
+  object-fit: contain !important;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 0 !important;
+  padding: 2px 4px;
+}
+.daiko-brand span {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--daiko-ink);
+}
+.daiko-brand small {
+  color: var(--daiko-muted) !important;
+  letter-spacing: 0.14em !important;
+}
+.daiko-search.smart-search {
+  background: var(--daiko-surface) !important;
+  border: 1px solid #e4e4e7 !important;
+  border-radius: 999px !important;
+}
+.daiko-search.smart-search button {
+  background: var(--daiko-coral) !important;
+  border-radius: 0 999px 999px 0 !important;
+}
+.daiko-search.smart-search button:hover {
+  background: var(--daiko-coral-dark) !important;
+}
+.daiko-mainnav#mainnav {
+  background: #fff;
+  border-top: 1px solid #f2f2f4 !important;
+  gap: clamp(12px, 1.8vw, 24px) !important;
+}
+.daiko-mainnav#mainnav > a {
+  color: #242428 !important;
+  font-weight: 600 !important;
+  font-size: 13px;
+}
+.daiko-mainnav#mainnav > a:hover {
+  color: var(--daiko-coral) !important;
+}
+.daiko-mainnav#mainnav .black-friday-nav {
+  background: var(--daiko-coral) !important;
+  border-color: var(--daiko-coral) !important;
+  color: #fff !important;
+  border-radius: 999px;
+  padding: 6px 14px;
+}
+.daiko-mainnav#mainnav .black-friday-nav:hover {
+  background: var(--daiko-coral-dark) !important;
+  color: #fff !important;
+}
+.daiko-mainnav#mainnav .daiko-admin-pill {
+  background: #161618 !important;
+  color: #fff !important;
+  border-radius: 999px;
+  padding: 6px 14px;
+}
+
+/* Primary Buttons in Daiko Coral */
+body.daiko-edition .btn,
+body.daiko-edition .daiko-btn-primary {
+  background: var(--daiko-coral) !important;
+  border-color: var(--daiko-coral) !important;
+  color: #fff !important;
+  border-radius: 999px !important;
+}
+body.daiko-edition .btn:hover,
+body.daiko-edition .daiko-btn-primary:hover {
+  background: var(--daiko-coral-dark) !important;
+  border-color: var(--daiko-coral-dark) !important;
+}
+body.daiko-edition .btn.outline {
+  background: #fff !important;
+  border-color: #d8d8de !important;
+  color: var(--daiko-ink) !important;
+}
+body.daiko-edition .btn.outline:hover {
+  border-color: var(--daiko-coral) !important;
+  color: var(--daiko-coral) !important;
+  background: var(--daiko-coral-soft) !important;
+}
+
+/* 3. Full-Width Hero Carousel */
+.daiko-hero-slider {
+  position: relative;
+  margin: 20px 0 36px;
+  border-radius: 22px;
+  overflow: hidden;
+  min-height: 440px;
+  background: #1a1a1f;
+  box-shadow: 0 18px 48px rgba(18, 18, 24, 0.12);
+}
+.daiko-slides {
+  position: relative;
+  min-height: 440px;
+}
+.daiko-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+  display: flex;
+  align-items: center;
+}
+.daiko-slide.is-active {
+  position: relative;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  min-height: 440px;
+}
+.daiko-slide.daiko-slide-split {
+  display: grid;
+  grid-template-columns: minmax(320px, 0.92fr) minmax(360px, 1.28fr);
+  align-items: stretch;
+  background: linear-gradient(135deg, #0b1e3f 0%, #162b52 100%);
+}
+.daiko-slide-split .daiko-slide-inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: none;
+  padding: clamp(28px, 4vw, 52px);
+}
+.daiko-slide-media {
+  position: relative;
+  z-index: 2;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 20px 54px;
+  overflow: hidden;
+}
+.daiko-slide-media img {
+  width: 100%;
+  height: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+.daiko-showroom img {
+  width: 100% !important;
+  height: auto !important;
+  max-height: 360px;
+  object-fit: contain !important;
+  background: #ffffff;
+  padding: 12px;
+  border: 1px solid var(--daiko-line);
+  border-radius: 18px;
+}
+.daiko-slide-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.02);
+}
+.daiko-slide-bf {
+  background: radial-gradient(circle at 80% 35%, #e14456 0%, #9b1d2a 45%, #19090c 90%);
+}
+.daiko-slide-pro {
+  background: linear-gradient(125deg, #0d3b35 0%, #108474 55%, #0c2623 100%);
+}
+.daiko-slide-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(95deg, rgba(18, 18, 22, 0.84) 0%, rgba(18, 18, 22, 0.56) 52%, rgba(18, 18, 22, 0.12) 100%);
+}
+.daiko-overlay-dark {
+  background: linear-gradient(95deg, rgba(20, 6, 10, 0.72) 0%, rgba(20, 6, 10, 0.25) 100%);
+}
+.daiko-overlay-teal {
+  background: linear-gradient(95deg, rgba(8, 34, 30, 0.75) 0%, rgba(16, 132, 116, 0.22) 100%);
+}
+.daiko-slide-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 660px;
+  padding: clamp(32px, 5vw, 68px);
+  color: #fff;
+}
+.daiko-pill {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+}
+.daiko-slide-inner h1,
+.daiko-slide-inner h2 {
+  color: #ffffff !important;
+  font-size: clamp(30px, 4vw, 52px) !important;
+  line-height: 1.08 !important;
+  margin: 0 0 16px !important;
+  font-weight: 800;
+}
+.daiko-slide-inner p {
+  color: rgba(255, 255, 255, 0.9) !important;
+  font-size: 15px;
+  line-height: 1.65;
+  margin: 0 0 24px;
+  max-width: 540px;
+}
+.daiko-slide-cta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.daiko-btn-ghost {
+  background: rgba(255, 255, 255, 0.15) !important;
+  border: 1px solid rgba(255, 255, 255, 0.65) !important;
+  color: #fff !important;
+}
+.daiko-btn-ghost:hover {
+  background: #fff !important;
+  color: var(--daiko-ink) !important;
+}
+.daiko-slider-controls {
+  position: absolute;
+  bottom: 18px;
+  right: 22px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(20, 20, 24, 0.55);
+  backdrop-filter: blur(8px);
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+.daiko-slider-controls > button {
+  background: none;
+  border: 0;
+  color: #fff;
+  font-size: 20px;
+  line-height: 1;
+  padding: 2px 6px;
+}
+.daiko-slider-dots {
+  display: flex;
+  gap: 7px;
+}
+.daiko-slider-dots button {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.45);
+}
+.daiko-slider-dots button.is-active {
+  width: 24px;
+  border-radius: 999px;
+  background: #fff;
+}
+
+/* 4. Section Headings */
+.daiko-section {
+  padding: 28px 0 36px;
+}
+.daiko-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+.daiko-kicker {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--daiko-coral);
+  margin-bottom: 4px;
+}
+.daiko-kicker-teal {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--daiko-teal);
+  margin-bottom: 4px;
+}
+.daiko-section-head h2 {
+  margin: 0 !important;
+  font-size: clamp(24px, 2.6vw, 34px) !important;
+  color: var(--daiko-ink);
+}
+.daiko-see-all {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--daiko-coral) !important;
+  white-space: nowrap;
+}
+
+/* 5. Category Icon Strip */
+.daiko-cat-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 14px;
+}
+.daiko-cat-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 18px 12px;
+  background: var(--daiko-surface);
+  border: 1px solid var(--daiko-line);
+  border-radius: 16px;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.daiko-cat-tile:hover {
+  transform: translateY(-3px);
+  border-color: var(--daiko-coral);
+  background: #fff;
+  box-shadow: 0 12px 26px rgba(201, 67, 78, 0.1);
+}
+.daiko-cat-icon {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid #ececee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+.daiko-cat-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.daiko-cat-tile strong {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--daiko-ink);
+  line-height: 1.3;
+}
+.daiko-cat-tile small {
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--daiko-muted);
+}
+
+/* 6. Clean Daiko Product Cards */
+body.daiko-edition .product-card {
+  border-color: #ececee !important;
+  border-radius: 16px !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+}
+body.daiko-edition .product-card:hover {
+  border-color: #e4a3aa !important;
+  box-shadow: 0 16px 36px rgba(18, 18, 24, 0.08) !important;
+}
+body.daiko-edition .product-photo {
+  background: #f8f8fa !important;
+}
+body.daiko-edition .product-photo .badge {
+  background: var(--daiko-teal) !important;
+  color: #fff !important;
+}
+body.daiko-edition .product-price {
+  color: var(--daiko-ink) !important;
+}
+body.daiko-edition .bf-new-price {
+  color: var(--daiko-coral) !important;
+}
+
+/* 7. Dual Lifestyle Editorial Banners */
+.daiko-dual-banners {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin: 18px 0 32px;
+}
+.daiko-promo-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 36px 34px;
+  border-radius: 20px;
+  color: #fff !important;
+  min-height: 230px;
+  transition: transform 0.2s ease;
+}
+.daiko-promo-card:hover {
+  transform: translateY(-3px);
+  color: #fff !important;
+}
+.daiko-promo-coral {
+  background: linear-gradient(135deg, #c9434e 0%, #8e1e2a 100%);
+}
+.daiko-promo-teal {
+  background: linear-gradient(135deg, #108474 0%, #094941 100%);
+}
+.daiko-promo-tag {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  opacity: 0.9;
+}
+.daiko-promo-card h3 {
+  font-size: clamp(22px, 2.4vw, 30px);
+  margin: 10px 0;
+  color: #fff !important;
+}
+.daiko-promo-card p {
+  color: rgba(255, 255, 255, 0.9) !important;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0 0 18px;
+}
+.daiko-promo-cta {
+  font-weight: 750;
+  font-size: 14px;
+  display: inline-block;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.7);
+  align-self: flex-start;
+  padding-bottom: 3px;
+}
+
+/* 8. SDBO Market Care (Daiko Care Section) */
+.daiko-care-section {
+  background: #f5f9f8;
+  border: 1px solid #d9ece8;
+  border-radius: 22px;
+  padding: 40px 34px;
+  margin: 26px 0 36px;
+}
+.daiko-care-head {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 28px;
+}
+.daiko-care-head h2 {
+  margin: 4px 0 10px !important;
+  font-size: clamp(24px, 2.8vw, 36px) !important;
+  color: var(--daiko-ink);
+}
+.daiko-care-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.daiko-care-card {
+  background: #fff;
+  border: 1px solid #e2efec;
+  border-radius: 16px;
+  padding: 22px 18px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.daiko-care-btn {
+  cursor: pointer;
+}
+.daiko-care-card:hover {
+  border-color: var(--daiko-teal);
+  box-shadow: 0 12px 26px rgba(16, 132, 116, 0.09);
+}
+.daiko-care-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #e8f5f2;
+  color: var(--daiko-teal);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 800;
+}
+.daiko-care-card strong {
+  font-size: 15px;
+  color: var(--daiko-ink);
+}
+.daiko-care-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--daiko-muted);
+}
+
+/* 9. Daiko-Style Dark Charcoal + Coral Footer */
+footer.daiko-footer {
+  background: #161618 !important;
+  color: #ffffff !important;
+  border-top: 4px solid var(--daiko-coral) !important;
+}
+footer.daiko-footer .daiko-footer-grid {
+  grid-template-columns: 1.2fr 1fr 1fr 1.2fr;
+}
+footer.daiko-footer .footer-brand,
+footer.daiko-footer a.brand {
+  color: #ffffff !important;
+  font-size: 22px !important;
+  font-weight: 800 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+footer.daiko-footer .footer-brand-logo {
+  width: auto !important;
+  max-width: 120px !important;
+  height: 44px !important;
+  object-fit: contain;
+  border-radius: 10px !important;
+  background: #fff;
+  padding: 3px 6px;
+}
+footer.daiko-footer h4 {
+  color: #ffffff !important;
+  font-size: 15px;
+  font-weight: 750;
+}
+footer.daiko-footer p,
+footer.daiko-footer a:not(.brand) {
+  color: #d4d4d8 !important;
+}
+footer.daiko-footer a:not(.brand):hover {
+  color: #f3a7ad !important;
+}
+footer.daiko-footer .footer-maps-link {
+  color: #ffffff !important;
+  font-weight: 700;
+}
+footer.daiko-footer .footer-bottom {
+  border-top-color: rgba(255, 255, 255, 0.12) !important;
+  color: #a1a1aa !important;
+}
+
+@media (max-width: 960px) {
+  .daiko-slide.daiko-slide-split {
+    grid-template-columns: 1fr;
+  }
+  .daiko-slide-media {
+    order: -1;
+    padding: 12px;
+  }
+  .daiko-slide-media img {
+    max-height: 300px;
+    height: auto;
+  }
+  .daiko-slide-split .daiko-slide-inner {
+    padding: 26px 22px 62px;
+  }
+  .daiko-dual-banners {
+    grid-template-columns: 1fr;
+  }
+  .daiko-care-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  footer.daiko-footer .daiko-footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .daiko-brand img.store-logo {
+    height: 40px !important;
+    max-width: 112px !important;
+  }
+  .daiko-hero-slider,
+  .daiko-slides,
+  .daiko-slide.is-active {
+    min-height: 360px;
+  }
+  .daiko-care-grid,
+  footer.daiko-footer .daiko-footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
